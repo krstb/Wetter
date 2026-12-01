@@ -218,8 +218,9 @@
                     </button>
 
                     <div class="flex-grow flex flex-col items-center justify-center">
-                        <span id="currentDateDisplay" class="text-xl font-semibold text-gray-800">
-                            Heute
+                        <span id="currentDateDisplay" title="aktuelles Datum aufrufen" class="text-xl font-semibold text-gray-800 hover:text-blue-800 hover:bg-blue-50 px-2 py-1 rounded transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                            <span id="currentDateLabel">Heute</span>
+                            <span id="currentDateArrow" class="text-xs opacity-75 hidden">⇄</span>
                         </span>
                         <span id="lastUpdated" class="text-xs text-gray-500 mt-1"></span>
                         <span id="dataValidFrom" class="text-xs text-gray-500 mt-1"></span>
@@ -529,6 +530,8 @@
             const prevDayBtn = document.getElementById('prevDayBtn');
             const nextDayBtn = document.getElementById('nextDayBtn');
             const currentDateDisplayEl = document.getElementById('currentDateDisplay');
+            const currentDateLabelEl = document.getElementById('currentDateLabel');
+            const currentDateArrowEl = document.getElementById('currentDateArrow');
             const weatherDisplayEl = document.getElementById('weatherDisplay');
             const lastUpdatedEl = document.getElementById('lastUpdated');
             // Basis des Rechenmodells Element
@@ -891,15 +894,17 @@
                 
                 if (forecastDate === today) {
                     currentDateDisplayEl.classList.add('text-blue-600', 'font-extrabold');
-                    currentDateDisplayEl.textContent = 'Heute';
+                    currentDateLabelEl.textContent = 'Heute';
+                    currentDateArrowEl.classList.add('hidden');
                 } else {
                     currentDateDisplayEl.classList.remove('text-blue-600', 'font-extrabold');
-                    if (forecastDate === yesterday) currentDateDisplayEl.textContent = 'Gestern';
-                    else if (forecastDate === tomorrow) currentDateDisplayEl.textContent = 'Morgen';
+                    currentDateArrowEl.classList.remove('hidden');
+                    if (forecastDate === yesterday) currentDateLabelEl.textContent = 'Gestern';
+                    else if (forecastDate === tomorrow) currentDateLabelEl.textContent = 'Morgen';
                     else {
                         const shortDay = getShortDayName(firstForecast.time);
                         const formattedDate = new Date(firstForecast.time).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
-                        currentDateDisplayEl.textContent = `${shortDay}, ${formattedDate}`;
+                        currentDateLabelEl.textContent = `${shortDay}, ${formattedDate}`;
                     }
                 }
                 
